@@ -22,7 +22,7 @@ jobs:
         with:
           php-version: ${{ matrix.php-versions }}
           tools: composer:v2
-          coverage: none
+          coverage: pcov
           extensions: curl
 
       - name: Install dependencies
