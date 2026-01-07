@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       matrix:
         php-version:
-          - 8.1
+          - 8.5
 
     name: Static Analysis with code coverage
 
@@ -48,7 +48,7 @@ jobs:
       - name: Code coverage
         run: tests/./test_ci.sh --coverage-clover=coverage.xml
         env:
-          S3_ENDPOINT: localhost:80
+          S3_ENDPOINT: localhost:8000
 
       - name: Send code coverage report to Codecov.io
         uses: codecov/codecov-action@v2
