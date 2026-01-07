@@ -1,0 +1,57 @@
+name: static analysis
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+      - '*.x'
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static_analyze_coverage:
+    runs-on: ubuntu-22.04
+
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version:
+          - 8.1
+
+    name: Static Analysis with code coverage
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: 8.5
+          tools: composer:v2
+          coverage: pcov
+          extensions: curl
+
+      - name: Install dependencies
+        uses: nick-fields/retry@v2
+        with:
+          timeout_minutes: 10
+          max_attempts: 3
+          command: composer update --prefer-stable --prefer-dist --no-interaction --no-progress
+
+      - name: Static analyze check
+        run: php -d memory_limit=400M vendor/bin/phpstan
+
+      - name: Code coverage
+        run: tests/./test_ci.sh --coverage-clover=coverage.xml
+        env:
+          S3_ENDPOINT: localhost:80
+
+      - name: Send code coverage report to Codecov.io
+        uses: codecov/codecov-action@v2
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./coverage.xml

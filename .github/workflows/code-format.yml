@@ -1,0 +1,29 @@
+name: codestyle
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  code-format:
+    name: Code format
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version:
+          - 8.1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+
+      - name: Install PHP with extensions
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          tools: composer:v2
+          extensions: curl
+
+      - name: Install dependencies with composer
+        run: composer update --no-ansi --no-interaction --no-progress
+
+      - name: Code Style check
+        run: vendor/bin/php-cs-fixer check
