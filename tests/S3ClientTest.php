@@ -15,7 +15,7 @@ final class S3ClientTest extends TestCase
 {
     private static S3Client $client;
 
-    public const TEST_FILENAME = '/var/www/tests/test.txt';
+    public const TEST_FILENAME = '/tmp/test.txt';
 
     public function __construct(string $name)
     {
@@ -29,6 +29,8 @@ final class S3ClientTest extends TestCase
             zone: (string) \getenv('S3_ZONE'),
             tls: \filter_var(\getenv('S3_TLS'), FILTER_VALIDATE_BOOLEAN),
         );
+
+        \file_put_contents(self::TEST_FILENAME, 'test content');
     }
 
     public function testPromise(): void
@@ -140,7 +142,7 @@ final class S3ClientTest extends TestCase
 
     public function testGetObjectStreamCustomFile(): void
     {
-        $this->streamToFile('/var/www/tests/test-stream.txt');
+        $this->streamToFile('/tmp/test-stream.txt');
     }
 
     public function testGetObjectNoStream(): void
