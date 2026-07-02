@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pvmlibs\SimpleS3;
 
 use Pvmlibs\SimpleS3\Http\HttpPromise;

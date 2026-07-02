@@ -2,6 +2,9 @@ name: codestyle
 on:
   pull_request:
   workflow_dispatch:
+  push:
+    branches:
+      - master
 jobs:
   code-format:
     name: Code format
@@ -13,7 +16,7 @@ jobs:
           - 8.1
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v6
 
       - name: Install PHP with extensions
         uses: shivammathur/setup-php@v2

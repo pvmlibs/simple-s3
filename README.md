@@ -38,8 +38,8 @@ For domain use following schema:
 1. `s3.<zone>.amazonaws.com` for AWS
 2. `<Accound ID>.r2.cloudflarestorage.com` for R2
 
-For AWS, bucket name can't include dot (.), otherwise it can't use tls (work with tls: false).
-R2 doesn't allow for dots in bucket name so problem don't exist here.
+For AWS, bucket name can't include dot (.), otherwise it can't use tls (works with tls: false).
+R2 doesn't allow for dots in bucket name so the problem doesn't exist here.
 
 ```php
 
