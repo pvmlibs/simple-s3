@@ -50,7 +50,10 @@
       "php -d memory_limit=400M vendor/bin/phpstan"
     ],
     "test": [
-      "vendor/bin/phpunit --display-incomplete --display-skipped --display-deprecations --display-errors --display-notices --display-warnings"
+      "vendor/bin/phpunit --display-incomplete --display-skipped --display-deprecations --display-errors --display-notices --display-warnings --no-coverage"
+    ],
+    "workflow_check": [
+      "zizmor .github/workflows/*"
     ]
   }
 }

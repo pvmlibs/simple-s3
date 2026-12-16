@@ -8,6 +8,7 @@ use PhpCsFixer\Finder;
 $config = new Config();
 
 return $config
+    ->setUnsupportedPhpVersionAllowed(true) // for PHP 8.6
     ->setParallelConfig(new PhpCsFixer\Runner\Parallel\ParallelConfig(6, 20))
     ->setRiskyAllowed(true)
     ->setRules([

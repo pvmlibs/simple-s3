@@ -1,0 +1,35 @@
+FROM alpine:edge
+
+ARG DOCKER_USER=phpuser
+ARG PHP_VERSION
+ARG REPOSITORY='@community'
+
+RUN echo "@testing https://dl-cdn.alpinelinux.org/alpine/edge/testing" >> /etc/apk/repositories && \
+    apk add --update \
+    zizmor \
+    "php$PHP_VERSION$REPOSITORY" \
+    "php$PHP_VERSION-curl$REPOSITORY" \
+    "php$PHP_VERSION-openssl$REPOSITORY" \
+    "php$PHP_VERSION-phar$REPOSITORY" \
+    "php$PHP_VERSION-mbstring$REPOSITORY" \
+    "php$PHP_VERSION-tokenizer$REPOSITORY" \
+    "php$PHP_VERSION-json$REPOSITORY" \
+    "php$PHP_VERSION-dom$REPOSITORY" \
+    "php$PHP_VERSION-xml$REPOSITORY" \
+    "php$PHP_VERSION-xmlwriter$REPOSITORY" \
+    "php$PHP_VERSION-iconv$REPOSITORY" \
+    "php$PHP_VERSION-pecl-pcov$REPOSITORY" && \
+    rm  -rf /tmp/* /var/cache/apk/* && \
+    adduser -D $DOCKER_USER && \
+    addgroup $DOCKER_USER www-data && \
+    # Get composer
+    wget https://getcomposer.org/download/2.11.4/composer.phar && \
+    mv composer.phar /usr/local/bin/composer && \
+    chmod +x /usr/local/bin/composer && \
+    chown $DOCKER_USER:$DOCKER_USER /usr/local/bin/composer && \
+    mkdir -p /var/www && \
+    chown -R $DOCKER_USER:$DOCKER_USER /var/www && \
+    ln -s /usr/bin/php$PHP_VERSION /usr/bin/php
+
+USER $DOCKER_USER
+WORKDIR /var/www

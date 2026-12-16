@@ -1,0 +1,12 @@
+/.github export-ignore
+/tests export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/.php-cs-fixer.php export-ignore
+/phpstan.neon.dist export-ignore
+/docker-compose.yml export-ignore
+/Dockerfile_alpine3_19 export-ignore
+/Dockerfile_alpine3_22 export-ignore
+/Dockerfile_alpine3_25 export-ignore
+/Dockerfile_alpine_edge export-ignore
+/phpunit.xml export-ignore

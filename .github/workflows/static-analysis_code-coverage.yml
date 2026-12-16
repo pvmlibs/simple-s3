@@ -8,13 +8,13 @@ on:
       - '*.x'
   pull_request:
 
-permissions:
-  contents: read
+permissions: { }
 
 jobs:
   static_analyze_coverage:
     runs-on: ubuntu-26.04
-
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -25,10 +25,12 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1
+        with:
+          persist-credentials: false
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40
         with:
           php-version: 8.5
           tools: composer:v2
@@ -47,7 +49,7 @@ jobs:
           S3_ENDPOINT: localhost:8000
 
       - name: Send code coverage report to Codecov.io
-        uses: codecov/codecov-action@v6
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 #v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ./coverage.xml

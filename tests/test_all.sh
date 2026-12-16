@@ -2,7 +2,7 @@
 
 set -e
 
-for (( i=81; i <= 85; ++i ))
+for (( i=81; i <= 86; ++i ))
 do
   docker exec simpleS3_php$i composer update
   docker exec simpleS3_php$i composer run check

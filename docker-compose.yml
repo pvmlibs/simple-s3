@@ -36,7 +36,7 @@ services:
   php83:
     container_name: simpleS3_php83
     build:
-      dockerfile: Dockerfile_alpine3_23
+      dockerfile: Dockerfile_alpine3_22
       no_cache: true
       args:
         PHP_VERSION: 83
@@ -53,7 +53,7 @@ services:
   php84:
     container_name: simpleS3_php84
     build:
-      dockerfile: Dockerfile_alpine3_23
+      dockerfile: Dockerfile_alpine3_22
       no_cache: true
       args:
         PHP_VERSION: 84
@@ -69,7 +69,7 @@ services:
   php85:
     container_name: simpleS3_php85
     build:
-      dockerfile: Dockerfile_alpine3_23
+      dockerfile: Dockerfile_alpine3_25
       no_cache: true
       args:
         PHP_VERSION: 85
@@ -82,3 +82,19 @@ services:
       - S3_ENDPOINT=localhost:8555
     command: [ 'php', '-S', 'localhost:8555', 'tests/test_server.php' ]
 
+  php86:
+    container_name: simpleS3_php86
+    build:
+      dockerfile: Dockerfile_alpine_edge
+      no_cache: true
+      args:
+        PHP_VERSION: 86
+        REPOSITORY: '@testing'
+    volumes:
+      - ./:/var/www/
+    env_file:
+      - path: ./tests/.env_testing
+        required: true
+    environment:
+      - S3_ENDPOINT=localhost:8555
+    command: [ 'php', '-S', 'localhost:8555', 'tests/test_server.php' ]

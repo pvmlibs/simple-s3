@@ -5,30 +5,37 @@ on:
   push:
     branches:
       - master
+
+permissions: { }
+
 jobs:
   phptests:
     runs-on: ${{ matrix.operating-system }}
+    permissions:
+      contents: read
     strategy:
       matrix:
         operating-system: [ 'ubuntu-latest' ]
-        php-versions: [ '8.1', '8.2', '8.3', '8.4' ]
+        php-versions: [ '8.1', '8.2', '8.3', '8.4', '8.6' ] # 8.5 is tested with coverage in another action
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1
+        with:
+          persist-credentials: false
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40
         with:
           php-version: ${{ matrix.php-versions }}
           tools: composer:v2
-          coverage: pcov
+          coverage: none
           extensions: curl
 
       - name: Install dependencies
         run: composer update --prefer-stable --prefer-dist --no-interaction --no-progress
 
       - name: PHPUnit Test
-        run: tests/./test_ci.sh
+        run: tests/./test_ci.sh --no-coverage
         env:
           S3_ENDPOINT: localhost:8000
